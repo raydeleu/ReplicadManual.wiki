@@ -25,27 +25,6 @@ endif::[]
 
 <<<
 
-== Transform shapes
-
-The transform functions require a shape or face. A sketch cannot be transformed, with the exception of creating an offset. 
-
-transformedShape = shape."transformCommand"
-
-[cols="1,3",stripes=even]
-|===
-m| "transformCommand = "                                |
-m| .translate([dx,dy,dz])                               |
-m| .translateX(dx)                                      |
-m| .translateY(dy)                                      |
-m| .translateZ(dz)                                      |
-m| .rotate(angleDeg,axisOrigin[x,y,x],axisEnd[x,y,x])   |
-m| .scale(number)                                       |
-m| .mirror("YZ",[-10,0])                                |
-m| .clone()                                             | 
-|===
-
-
-
 
 
 
