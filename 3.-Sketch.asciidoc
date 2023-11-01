@@ -1,6 +1,6 @@
 // ============================================== SKETCH =======================
 
-=== 6.1 Create a new sketch or drawing 
+=== 3.1 Create a new sketch or drawing 
 
 To start a sketch, use the `new Sketcher` command. Note the keyword `new` that is required to create a new object of the type `Sketcher`.  
 
@@ -66,7 +66,7 @@ A standard plane is identified "XY", "XZ", "YZ", but using the function `makePla
 There are a number of ".methods" to define a sketch that can be used either on a `new Sketcher()` object or on a `draw()` object. These will be explained in the following paragraphs. 
 
 
-=== 6.2 Create straight lines
+=== 3.2 Create straight lines
 
 image::/images/lines.png[]
 
@@ -86,7 +86,7 @@ m| .polarLine(distance,angle)     | line to relative polar coordinates
 m| .tangentLine(distance)         | tangent extension over distance
 |===
 
-=== 6.3 Create arcs and ellipses
+=== 3.3 Create arcs and ellipses
 image::/images/arcs.png[]
 
 The following commands are available to create circular and elliptical arcs in your sketch. Just as with lines be aware that points are generally defined as a tuple or array, i.e. enclosed in square brackets. Relative distances to the x- and y-axis are defined as two separate values dx and dy. 
@@ -188,7 +188,7 @@ function main()
 ```
 
 
-=== 6.4 Fillets and chamfers in 2D  
+=== 3.4 Fillets and chamfers in 2D  
 Creating a rounded edge or fillet in sharp corners of your sketch can be achieved by calculating the parameters for the arc methods described in the previous paragraphs but can also be achieved with a specialized method called `customCorner(radius)`. This method uses the radius of the rounding as an argument and is applied to the corner defined by the last coordinate of the previous drawing command. The method should therefore be placed between the two methods used to define the corner. The following code snippet shows an example how to create a rounded shape. Note that in this case, using a rounding radius that is exactly half the height of the shape fails. If you want to achieve a semi-circle at each end you have to use the arc methods described in the previous section. 
 
 As the method has to be placed in between two methods that describe a sharp corner, the method can not be used as the last statement before closing or ending the sketch. In the example below this is solved to shift the startpoint for the definition of the rectangle from the first corner in the bottom left to somewhere along the first line (drawing counterclockwise). Another point worth noting is that when rounding sharp edges, as is done in the example below, the result might be different from what you expect. 
@@ -254,7 +254,7 @@ return [
 
 
 
-=== 6.5 Free form curves
+=== 3.5 Free form curves
 
 image::/images/curves.png[width=650]
 
@@ -354,7 +354,7 @@ let wing = airfoil.extrude(span)
 
 <<<
 
-=== 6.6 Pre-baked sketches and drawings
+=== 3.6 Pre-baked sketches and drawings
 The methods described in the previous chapter contain the building blocks that can be used to create any sketch or drawing. To simplify the creation of standard shapes like rectangles, circles and ellipses, some standard functions are available in Replicad. The function encapsulates the process to create a sketch or drawing, so only using the function with the required parameters is sufficient to create a sketch. Note that the `draw()` functions still have to be placed on a plane before they can be used to create 3D shapes. 
 
 image::/images/baked-sketch.png[width=650]
@@ -386,7 +386,7 @@ m| drawPointsInterpolation(points2D[],{approximationConfig:})  | Draw a bSpline 
 |===
 
 
-=== 6.7 Methods for drawings
+=== 3.7 Methods for drawings
 
 In the introduction to the chapter on sketches and drawings it was explained that drawings support some additional methods compared to sketches. These methods are listed in the following table. 
 
