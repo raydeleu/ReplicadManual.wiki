@@ -1,4 +1,4 @@
-=== 8.1 What is a shape or solid
+=== 5.1 What is a shape or solid
 
 A solid in OpenCascade is a 3D volume that is closed. Closed means that the infinitely thin surfaces that build the shape enclose the volume completely. 
 
@@ -11,7 +11,7 @@ The generic command to create a 3D solid shape from a 2D sketch is based on addi
 let shape = sketch.thicknessMethod
 ----
 
-=== 8.2 Methods to add thickness to a 2D sketch
+=== 5.2 Methods to add thickness to a 2D sketch
 
 The following `.thicknessMethods` are available to add thickness or volume to a 2D sketch: 
 
@@ -105,7 +105,7 @@ return tower}
 
 
 
-=== 8.3 Pre-baked shapes
+=== 5.3 Pre-baked shapes
 
 [cols="1,3",stripes=even]
 |===
