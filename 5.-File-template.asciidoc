@@ -1,0 +1,104 @@
+[#File_template] 
+The template to create and display a 3D part in Replicad looks like this.  
+
+[source, javascript]
+----
+const r = replicad
+
+const defaultParams = {                // setting the value of the parameters
+  height:       100,
+  baseWidth:     20,
+  ...}
+
+// next lines allow intellisense help in VS Code 
+/** @typedef { typeof import("replicad") } replicadLib */
+/** @type {function(replicadLib, typeof defaultParams): any} */
+
+function main( 
+ { Sketcher, sketchRectangle, ... },   // functions used within the main program
+ { height, basewidth, ....        } )  // parameters to adjust the model
+{
+    // add code to describe the shape
+return  shape   |  
+return  {shape: [shape], highlight: [foundFeature]}
+}
+----
+
+Note that the line 
+
+[source, javascript]
+----
+const r = replicad
+----
+
+can be used to circumvent the need to list all functions that are used in the code. Prepending each function with `r.` directly points the compiler to the complete Replicad source code. So for example, instead of listing the function `sketchRectangle` at the beginning of the declaration of `main` you can use `r.sketchRectangle`. Yet another approach is to list all the functions but add this add the beginning of your code using the notation: 
+
+``` javascript
+const { draw, ... other functions ... } = replicad;
+
+function main() 
+{
+    // code to describe the shape
+return shape 
+} 
+``` 
+
+Using this notation there is no need to remember which of the arguments in the brackets of `function main({functions},{designparams})` contains what. You can simply use `main()`. 
+
+Alternatively to the file listing shown above, you can use the arrow notation for the javascript function. This notation can be combined with the notations shown above to shortcut the definition of functions from the Replicad library. 
+
+[source, javascript]
+----
+const defaultParams = {                // setting the value of the parameters
+  height:       100,
+  baseWidth:     20,
+  ...}
+
+const main = (
+  { Sketcher, sketchRectangle, ... },   // functions used within the main program
+  { height, basewidth, ....        }    // parameters to adjust the model
+) => {
+    // add code to describe the shape
+return  shape   |  
+return  {shape: [shape], highlight: [foundFeature]}
+}
+----
+
+If you want to display multiple shapes, the returned variable should be an array of all shapes. In this array it is possible to define 
+
+* the variable name of the shape, 
+* the name of the shape as a "string", 
+* the color of the shape in the Visualiser, using the X11 "color name", see https://en.wikipedia.org/wiki/X11_color_names#Color_name_chart
+
++ 
+Example colors are black, 
+grey,
+dimgrey,
+slategrey,
+lightslategrey,
+steelblue,
+lightsteelblue,
+red,
+green,
+blue,
+violet,
+silver, 
+skyblue,
+magenta,
+mediumpurple. 
+
+* the opacity, where opacity 1 is the default (visible) and 0 is fully transparant. 
+
+An example of an array is: 
+
+[source, javascript]
+----
+let shapeArray = [
+{shape: plunge, name: "plunge", color:"steelblue", opacity: 0.5}, 
+{shape: body, color: "orange",opacity:0.5},
+{shape: filler, color: "red"}]
+---- 
+
+
+
+
