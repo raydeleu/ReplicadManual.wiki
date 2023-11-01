@@ -6,7 +6,7 @@ The workbench, available at https://studio.replicad.xyz/workbench , is a complet
 ---
 ._User interface of the Replicad workbench_ 
 []
-image::/images/workbench.png[width=800]
+image::https://github.com/raydeleu/ReplicadManual/blob/main/images/workbench.png[width=800]
 ---
 
 An interesting feature of the workbench that is offered at the link shown above is that you can create a link to your model that includes the code. In that way you can share your model through an internet link that opens the workbench with your code in it. Others can then take your code and make modifications for their own purpose. Use the icon above the editor window that resembles a rectangle with an arrow going up. 
@@ -17,5 +17,5 @@ For people that prefer to edit the input files on their own computer using their
 ---
 ._User interface of the Visualizer_ 
 []
-image::/images/interface_black.png[width=800]
+image::https://github.com/raydeleu/ReplicadManual/blob/main/images/interface_black.png[width=800px]
 ---
