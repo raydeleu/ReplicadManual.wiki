@@ -34,14 +34,17 @@ All the steps described above will explained separately in the next sections.
 
 === 2.2 Comparing the Replicad approach with other tools 
 
+==== 2.2.1 Comparing Replicad to CAD tools
+
 For users that have used a CAD (computer aided design) program earlier, the terminology will sound very familiar. Tools like 
 
 * Siemens SolidEdge (https://solidedge.siemens.com/en/solutions/users/hobbyists-and-makers/), 
+* Dassault Solidworks (https://www.solidworks.com/), 
 * OnShape (https://onshape.com)
 * Autodesk Fusion 360 (https://www.autodesk.com/products/fusion-360/personal)
 * FreeCad (https://www.freecad.org/) 
 
-use a similar approach. 
+use a very similar approach, although they do not use code to determine the shape but visual interaction. The illustration below shows the interface of OnShape. At the left of this interface there is a list of parameters and so-called features. In fact this contains the same information as is represented in the code of Replicad. Starting from the top there are parameters that determine the dimensions of the shape, then a sketch of the sideview, an extrusion, adding fillets (rounding of edges) and then some actions to combine shapes.  
 
 ---
 ._User interface of OnShape with a sketch highlighted in the modelling history_  
@@ -49,6 +52,7 @@ use a similar approach.
 image::https://github.com/raydeleu/ReplicadManual/blob/main/images/onshape_sketch.png[]
 ---
 
+=== 2.2.2 Other code based tools
 Users coming from OpenSCAD (https://www.openscard.org) will immediately recognize the coding approach but might be tempted to start with the prebaked 3D shapes first, as this makes modelling in OpenSCAD so fast. Go to <<Pre-baked shapes>> to see examples how these can be used to quickly model a part by transforming (see <<Transform shapes>> and combining the parts (see <<Combine shapes>>). 
 
 There is no right or wrong way to go about creating the 3 dimensional shape. Compare it to creating a 3 dimensional structure by adding material like a brick layer or painter versus removing material like a sculptor. Use the chapters to quickly find your way through the documentation to suit the approach that you prefer.
