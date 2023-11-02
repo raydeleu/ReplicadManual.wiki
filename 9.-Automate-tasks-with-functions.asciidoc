@@ -1,10 +1,10 @@
-:docdate:
+// :docdate:
 :experimental: 
 :xrefstyle: short
 // :toc: 
-:sectnums:
-:idprefix:
-:idseparator: -
+// :sectnums:
+// :idprefix:
+// :idseparator: -
 
 ifdef::env-github[]
 :tip-caption: :bulb:
