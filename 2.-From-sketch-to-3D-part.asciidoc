@@ -21,7 +21,7 @@ TODO: include explanation like https://classes.engineering.wustl.edu/2009/spring
 
 
 ==== Create a 2 dimensional sketch 
-The normal flow to define a solid part is to start with a 2-dimensional sketch of the part (see <<Sketch>>).
+The normal flow to define a solid part is to start with a 2-dimensional sketch of the part (see https://github.com/raydeleu/ReplicadManual/wiki/3.-Sketch[*3. Sketch*).
 
 ==== Create a solid shape
 By using a method like extruding, lofting, revolving or sweeping, the 2D sketch is translated into a 3-dimensional solid. 
