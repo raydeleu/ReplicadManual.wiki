@@ -10,17 +10,15 @@ m| .fillet(radiusConfig,filter?)                                    | round an e
 m| .chamfer(radiusConfig,filter?)                                   | take of a sharp edge by creating a transitional face, default at 45 degrees to a edge
 m| .shell(thickness, (f) => f.inPlane("YZ",-20),{tolerance:number}) | create a thin walled object from a shape, removing the indicated face from the shape to provide access to the hollow inside. 
 m| makeOffset(shape,thickness)                                      | create a shape that is offset from the original shape by the thickness. A positive number results in an increased size of the shape, a negative value will result in a smaller shape
-m| addHolesInFace(face,holeWires[])                                 | create a hole in a shape using the wires that are indicated in the parameters to this function. 
+m| .addHolesInFace(face,holeWires[])                                 | create a hole in a shape using the wires that are indicated in the parameters to this function. 
 |===
 
 Most of the methods listed in the table require the selection of an edge or face of the shape. Therefore the next subsection will explain how edges and faces can be selected. 
 
 === 6.2 Selecting faces or edges for modification
+Some of the methods listed in the previous subsection can be used without indicating a specific face or edge.For example, if a fillet is applied to a shape, the same radius of rounding is applied to all sharp edges in the shape. However, in most cases the fillet should be applied only to specific edges. In most visual CAD programs, the edges for the fillet operation are selected with the mouse cursor in the 3D view. In Replicad a filter mechanism has to be used to find the edges. The next paragraphs explain how faces or edges can be selected. Faces are relevant to create a thin walled object (shell) or to create holes in a face. Finding edges is relevant to create rounded edges (fillets) or chamfers.  
 
-
-Faces are relevant to create a thin walled object (shell) or to create holes in a face. Finding edges is relevant to create rounded edges (fillets) or chamfers. The next paragraphs explain how these faces or edges can be selected. 
-
-=== Faces
+==== 6.2.1 Selecting faces
 
 Faces can be selected using a `FaceFinder` object or using the so-called arrow notation of javascript. The arrow notation is a shorthand notation to define a function that changes the value of a given parameter. The following code explains this in more detail:  
 
@@ -51,9 +49,25 @@ m| .inList(elementList[])                                                       
 m| find(shape,options), options {unique: true}                                  | returns all the elements that fit the filters
 |===
 
-<<<
-=== Edges
 
+
+
+
+==== 6.2.2 Selecting edges
+Selecting edges works similar to selecting faces.
+
+[source, javascript]
+----
+// create a variable as a new object to which a selection-method is applied
+let foundEdges = new EdgeFinder().inPlane("XZ",35)
+// use this variable as an input to create a shell 
+let roundedShape = solidShape.fillet(radius, (e)=>foundEdges,{tolerance:number})
+
+// use the arrow notation to select an edge directly as parameter to a method to change a shape 
+let roundedShape = solidShape.fillet(thickness, (e) => e.inPlane("YZ",-20),{tolerance:number})
+----
+
+The following selection mechanisms can be used to find and select edges: 
 
 [cols="1,3",stripes=even]
 |===
@@ -73,12 +87,10 @@ m| .shouldKeep todo?                                    | tbd
 [NOTE]
 ====
 When you reference faces or edges with their index, using the `.inList` method, you may experience the issue of the Topological Naming Problem. If the change to the design parameters results in a changing number of edges or faces, the fillet will no longer be applied to the correct edges. So use this method with care, if you only allow minor changes to the design such as using a different tolerance between two parts. Note that this selector currently does not work as expected, see issue https://github.com/sgenoud/replicad/issues/13. 
-
-
 ====
 
 
-=== Combine filters
+==== 6.2.3 Combine filters 
 
 [cols="1,3",stripes=even]
 |===
@@ -110,7 +122,7 @@ let axle2 = axleShape2.extrude(25)
 return [axle2];
 ----
 
-
+=== 6.3 .fillet() 
 
 
 [NOTE]
@@ -124,6 +136,19 @@ Users of OpenCascade, the 3D kernel used by Replicad, have noticed that fillets 
 * inspect the shape closely after filleting to determine if there are faces missing. This is a clear indicator for socalled non-manifold geometry, i.e. geometry that does not fully enclose a volume. 
 ====
 
+=== 6.4 .chamfer()
 
+
+
+
+=== 6.5 .shell() 
+
+
+
+=== 6.6 makeOffset()
+
+
+
+=== 6.7 addHolesInFace()
 
 
