@@ -1,5 +1,5 @@
 
-image::/images/booleans-icons.png[width=500]
+image::https://github.com/raydeleu/ReplicadManual/blob/main/images/booleans-icons.png[width=500]
 
 [cols="1,3",stripes=even]
 |===
