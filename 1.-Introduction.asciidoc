@@ -70,7 +70,7 @@ image::https://github.com/raydeleu/ReplicadManual/blob/main/images/replicad_fill
 
 === 1.3 Tools to work with Replicad
 
-A model in Replicad is built using a javascript input file (see <<#File_template>> ). The best way for a beginner is to use the studio tools which come in two flavours namely the workbench and a visualizer. 
+A model in Replicad is built using a javascript input file (see section 1.4 File Template). The best way for a beginner is to use the studio tools which come in two flavours namely the workbench and a visualizer. 
 
 ==== 1.3.1 Workbench
 The workbench, available at https://studio.replicad.xyz/workbench , is a complete design environment that includes a code editor with a pane to visualize the result of the input file. The result can be exported to STL and STEP formats to allow further processing, for example 3D printing. The code in the editor can be downloaded as a javascript file. Use the icon with a circle and arrow going down that can be found directly on top of the editor window. Of course you can also select the code in the editor and paste it into any other editor. 
