@@ -1,3 +1,12 @@
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
 === 2.1 How to create 3D parts? 
 
 The purpose of using Replicad is creating a 3D representation of a solid part for visualisation or 3D printing. 
