@@ -1,4 +1,4 @@
-=== 7.1 Create wires in 3D 
+=== 4.1 Create wires in 3D 
 In comparison to sketches which create wires or faces in 2D, the following functions create a wire in 3D. These wires can be used for example to create a 3-dimensional path for a sweep operation. This operation might be needed to create a tube that is bend in a 3-dimensional shape, such as the frame of a chair. 
 
 [cols="1,3",stripes=even]
@@ -15,7 +15,7 @@ m| makeTangentArc([startPoint],[tangentPoint],[endPoint])                      |
 m| assembleWire([Edges])                                                        |
 |===
 
-=== 7.2 Create faces in 3D
+=== 4.2 Create faces in 3D
 
 You can not only create wires in 3D but also complete faces. The difference between a wire and a face is that a face consists of a sketch or 3D wire that encloses a surface. This surface can be flat but also bend in space. 
 
