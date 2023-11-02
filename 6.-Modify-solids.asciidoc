@@ -1,3 +1,8 @@
+=== 6.1 What are modifications? 
+
+This section explains how to modify a 3D solid that was created using the functions and methods decribed in the previous chapter. Modifications as described in this section only relate to a single shape. Combining multiple shapes, through fusing, subtracting or intersecting, will be described in the next chapter. 
+
+The following table lists modifications that can be applied to a solid. 
 
 [cols="1,3",stripes=even]
 |===
@@ -8,19 +13,12 @@ m| makeOffset(shape,thickness)                                      | create a s
 m| addHolesInFace(face,holeWires[])                                 | create a hole in a shape using the wires that are indicated in the parameters to this function. 
 |===
 
-[NOTE]
-====
-Users of OpenCascade, the 3D kernel used by Replicad, have noticed that fillets may often cause the program to fail. This may result in a broken geometry (which will be reported as errors in other 3D applications such as slicers for 3D printers), or in the crash of the program. The best approach reported is: 
+Most of the methods listed in the table require the selection of an edge or face of the shape. Therefore the next subsection will explain how edges and faces can be selected. 
 
-* if possible, try to add the fillets already in the sketching stage. There is no fillet command for sketches, but you can define arcs instead of sharp corners;
-* try to add the fillets to a completed shape as late as possible;
-* when a fillet fails, try to reduce the fillet size. OpenCascade cannot handle situations where a fillet completely removes an adjacent face. If you want to design such a geometry, try to find a different modelling approach to get the same result. 
-* inspect the shape closely after filleting to determine if there are faces missing. This is a clear indicator for socalled non-manifold geometry, i.e. geometry that does not fully enclose a volume. 
-====
+=== 6.2 Selecting faces or edges for modification
 
 
-== Find features
-In the previous section, some methods were described to change a shape. Most of these methods require a face or edge of a shape as parameter. Faces are relevant to create a thin walled object (shell) or to create holes in a face. Finding edges is relevant to create rounded edges (fillets) or chamfers. The next paragraphs explain how these faces or edges can be selected. 
+Faces are relevant to create a thin walled object (shell) or to create holes in a face. Finding edges is relevant to create rounded edges (fillets) or chamfers. The next paragraphs explain how these faces or edges can be selected. 
 
 === Faces
 
@@ -111,6 +109,21 @@ let axle2 = axleShape2.extrude(25)
                           (e)=>e.inPlane("XZ",20)]) )
 return [axle2];
 ----
+
+
+
+
+[NOTE]
+====
+*NOTE*
+Users of OpenCascade, the 3D kernel used by Replicad, have noticed that fillets may often cause the program to fail. This may result in a broken geometry (which will be reported as errors in other 3D applications such as slicers for 3D printers), or in the crash of the program. The best approach reported is: 
+
+* if possible, try to add the fillets already in the sketching stage. There is no fillet command for sketches, but you can define arcs instead of sharp corners;
+* try to add the fillets to a completed shape as late as possible;
+* when a fillet fails, try to reduce the fillet size. OpenCascade cannot handle situations where a fillet completely removes an adjacent face. If you want to design such a geometry, try to find a different modelling approach to get the same result. 
+* inspect the shape closely after filleting to determine if there are faces missing. This is a clear indicator for socalled non-manifold geometry, i.e. geometry that does not fully enclose a volume. 
+====
+
 
 
 
