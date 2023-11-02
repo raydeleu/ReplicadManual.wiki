@@ -45,15 +45,22 @@ The `sketchFunction` used in the `.sweepSketch()` can be derived from either a s
 ---- 
 
 
-==== .extrude()
-
-==== .loftWith()
+==== 5.2.1 .extrude()
 
 
-==== .revolve()
 
 
-==== makeSolid()
+==== 5.2.2 .revolve()
+
+
+
+==== 5.2.3 .loftWith()
+
+==== 5.2.3 .sweepSketch()
+
+
+
+==== 5.2.6  makeSolid()
 
 The `makeSolid` function can be used to create a solid from a number of faces. The faces need to enclose a volume without any gap. The following code example shows how to create a so-called antiprism. The model represents the One World Trade Center.  
 
