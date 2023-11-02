@@ -1,4 +1,7 @@
-The process to draw a shape in Replicad looks like this: 
+=== 2.1 How to create 3D parts? 
+
+The purpose of using Replicad is creating a 3D representation of a solid part for visualisation or 3D printing. 
+The process to create a 3D solid part in Replicad looks like this: 
 
 ---
 ._Different ways to create 3D shapes in Replicad_ 
@@ -8,20 +11,30 @@ image::https://github.com/raydeleu/ReplicadManual/blob/main/images/processv2.png
 TODO: include explanation like https://classes.engineering.wustl.edu/2009/spring/mase5513/abaqus/docs/v6.6/books/usi/default.htm?startat=pt03ch11s09s02.html
 
 
-==== Sketch 
+==== Create a 2 dimensional sketch 
 The normal flow to define a solid part is to start with a 2-dimensional sketch of the part (see <<Sketch>>).
 
-==== Solid
+==== Create a solid shape
 By using a method like extruding, lofting, revolving or sweeping, the 2D sketch is translated into a 3-dimensional solid. 
 
-==== Simple predefined solids
+==== Use simple predefined drawings or solids
 A beginner can start with the pre-baked shapes to shorten the path to determine a shape. There are 2 dimensional pre-baked shapes like rectangles and circles, and 3 dimensional shapes like spheres or cylinders. 
 
-==== Modified solid
+==== Modify the solid shape
 The 3 dimensional shape can then be modified, for example by rounding edges (see <<Modify shapes>>). In its simplest form this modification is applied to all edges at once. A more advanced approach is to select individual edges or faces to apply the modification (see <<Find features>>). When the shape is complete it can be transformed, for example by translating, rotating et cetera (<<Transform shapes>>). Finally a shape can be combined with another shape (<<Combine shapes>>). Combinations can mean fusing the shapes together, subtracting one shape from the other or finding the intersection between two shapes. 
 
+==== Move or transform the solid shapes
+After their creation, solid shapes can be moved and rotated. Other transformations are scaling the part or creating a mirrored version. 
 
-All the steps described above will explained separately in the next sections. For users that have used a CAD (computer aided design) program earlier, the terminology will sound very familiar. Tools like 
+==== Combine parts
+Different parts can be combined to create new shapes. Combining parts can mean fusing parts together, subtracting the volume of one part from the other part, intersect parts or combine parts in a group or compound. 
+
+
+All the steps described above will explained separately in the next sections. 
+
+=== 2.2 Comparing the Replicad approach with other tools 
+
+For users that have used a CAD (computer aided design) program earlier, the terminology will sound very familiar. Tools like 
 
 * Siemens SolidEdge (https://solidedge.siemens.com/en/solutions/users/hobbyists-and-makers/), 
 * OnShape (https://onshape.com)
