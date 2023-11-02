@@ -2,7 +2,7 @@
 
 A solid in OpenCascade is a 3D volume that is closed. Closed means that the infinitely thin surfaces that build the shape enclose the volume completely. 
 
-image::/images/thickness.png[width=800]
+image::https://github.com/raydeleu/ReplicadManual/blob/main/images/thickness.png[width=800]
 
 The generic command to create a 3D solid shape from a 2D sketch is based on adding thickness. This can be performed using the following basic command, where the method `thicknessMethod` has to be replaced with any of the methods listed in the table below. 
 
@@ -118,7 +118,7 @@ m| makeVertex([point])                                          |create a vertex
 ---
 ._Combining shapes to create more complex shapes_ 
 [#img-mm2023-parts]
-image::/images/mm2023-parts.png[]
+image::https://github.com/raydeleu/ReplicadManual/blob/main/images/mm2023-parts.png[]
 ---
 
 As shown in <<img-mm2023-parts>> it is possible to create quite complicated parts by just combining simple shapes such as boxes, spheres and cylinders. The shape used in this image is an exercise called Model Mania organized by the company that created the Solidworks CAD program. There are only some fillets missing which were obviously too complicated for the OpenCascade modelling kernel. The shapes are combined using the boolean operations decribed in <<Combine shapes>>. Some of the edges of the basic shapes were rounded. How this can be achieved is explained in <<Modify shapes>>. The result is shown in the image below.  
@@ -126,7 +126,7 @@ As shown in <<img-mm2023-parts>> it is possible to create quite complicated part
 ---
 ._Result of combining the shapes_ 
 [#img-mm2023-complete]
-image::/images/mm2023-complete.png[]
+image::https://github.com/raydeleu/ReplicadManual/blob/main/images/mm2023-complete.png[]
 ---
 
 
