@@ -81,6 +81,8 @@ The workbench, available at https://studio.replicad.xyz/workbench , is a complet
 image::https://github.com/raydeleu/ReplicadManual/blob/main/images/workbench.png[width=800]
 ---
 
+Note that the Workbench starts to interpret the code as soon as you type it in the editor window. In most cases this will result in an error message and the 3D window will show an animated cloud or "amoebe". The error found by Replicad is shown in a pane that appears directly below the editor. In some cases this is a straightforward error, for example if a function was mistyped or you forgot a closing bracket. In other cases the pane reports a "Kernel Error" followed by a number. Just continue completing the code until you see the progress indicator turning again. If the "Kernel Error" persists, try to remove instructions, for example by adding `//` at the beginning of this line to indicate that this is only a comment, until you get either an understandable error message or a shape again.   
+
 An interesting feature of the workbench that is offered at the link shown above is that you can create a link to your model that includes the code. In that way you can share your model through an internet link that opens the workbench with your code in it. Others can then take your code and make modifications for their own purpose. Use the icon above the editor window that resembles a rectangle with an arrow going up. 
 
 ==== 1.3.2 Visualizer
