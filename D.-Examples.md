@@ -647,8 +647,9 @@ const main = () => {
     
 return shapeArray
   }
+```
 
- As I wanted to create a honeycomb pattern in my model for a GPS holder, I tried different approaches: 
+As I wanted to create a honeycomb pattern in my model for a GPS holder, I tried different approaches: 
 * using a modifier in PrusaSlicer
 * using the blingmything app
 * using the library presented above
