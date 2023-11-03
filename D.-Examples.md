@@ -445,6 +445,25 @@ return shapeArray
 ````
 
 
+<img width="337" alt="plunge_parts_2,png" src="https://user-images.githubusercontent.com/38007983/175698315-75023470-fa37-4d2c-853d-b06dadee22d1.png">
+
+Using the new option to display a part with opacity I created this image that illustrates some parts that were used to construct the final shape. This option can be very useful to understand how parts are overlapping and why a boolean operation between the shapes could fail. The code above was adapted like this: 
+
+```` javascript 
+let shapeArray = [
+//{shape: plunge, name: "plunge", color:"steelblue", opacity: 0.5}, 
+// {shape: fillHole, color:"black"},   // note that after the loft these sketches are deleted? 
+// {shape: topBody, color:"black"},
+// {shape: fillBottom, color: "black"},
+{shape: body, color: "orange",opacity:0.5},
+{shape: filler, color: "red"},
+{shape: spout, color: "blue"},
+{shape: cutterFiller, color: "green", opacity: 0.5},
+// {shape:cutterSpout},
+// {shape: test}
+]
+````
+
 
 
  
