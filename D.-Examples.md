@@ -464,7 +464,367 @@ let shapeArray = [
 ]
 ````
 
+## D.5 Holder for GPS receiver
 
+After almost losing my GNS  receiver, I decided to design a simple holder to hang the receiver on a lanyard. 
+
+<img width="690" alt="image" src="https://github.com/sgenoud/replicad/assets/38007983/011d9314-ed00-4d82-a30d-57a29113cd21">
+
+The code is: 
+
+``` javascript
+
+const defaultParams = {             
+    // dimensions of GNS3000 GPS receiver
+    gnsLength:     79.25,
+    gnsWidth:      45.25,
+    gnsHeight:      11.4,
+    fit:            1.0,  // tolerance to fit receiver in holder
+    thickness:      2.0,  // thickness of holder around receiver
+    portionTop:     0.8, // height of holder compared to height of receiver, max 0.87    
+    portionSide:    0.85,  // percentage of side cutout compared to length
+    assimSide:      0    // asymmetry of side cutout (and increase in length)
+    }
+
+const r = replicad
+
+function main(
+   {  },   // functions used in main, can be empty if r.function notation is used
+   { gnsLength, gnsWidth, gnsHeight, fit, 
+   thickness, portionTop, portionSide,assimSide} )  // parameters to adjust the model
+
+  { 
+      let length = gnsLength + fit + assimSide;
+      let width  = gnsWidth + fit;
+      let height = gnsHeight + fit;
+      let radius = gnsHeight/2;
+
+    // create shape of GNS3000 receiver  
+    let receiverBody = r.makeBaseBox(length,width,height)
+    .fillet(radius,(e)=>e.inDirection("X"));
+    
+    // create holder by adding thickness to the shape of the GNS receiver
+    let holder = r.makeBaseBox(length+2*thickness,width+2*thickness,height+2*thickness)
+    .fillet(radius+thickness,(e)=>e.inDirection("X"))
+    .translate(0,0,-thickness)
+      
+    // number of shapes to create cut-outs in the holder  
+    let cutterTop = r.makeBaseBox(length+4*thickness, width+4*thickness, height)
+    .translate(0,0,portionTop*height)
+    let cutterSide= r.makeBaseBox(length*portionSide, width+4*thickness, height)
+    .translate(assimSide,0,4)
+    let cutterBottom = r.makeBaseBox(length,width*0.8,height)
+    .fillet(3,(e)=>e.inDirection("X"))
+    .translate(length/2,0,2.0)
+
+    // create two holes for a lanyard
+    let cylLength = thickness*10  // length of drill for lanyard holes
+    let cylRad    = 2             // radius of drill for lanyard holes 
+    let holeDist = 7             // distance between lanyard holes
+    holeDist = holeDist/2        // half distance for symmetrical holes
+    let cutterLanyardL = r.makeCylinder(cylRad,cylLength,[-length/2-cylLength/2,holeDist,5],[1,0,0])
+    let cutterLanyardR = r.makeCylinder(cylRad,cylLength,[-length/2-cylLength/2,-holeDist,5],[1,0,0])
+    let cutterLanyard = r.makeCompound([cutterLanyardL,cutterLanyardR])
+
+    
+    holder = holder.cut(receiverBody)
+    holder = holder.cut(cutterTop)
+    holder = holder.cut(cutterSide)
+    holder = holder.cut(cutterBottom)
+    holder = holder.cut(cutterLanyard)
+    holder = holder.fillet(2.5,(e)=>e.inBox([length/2-5,50,3],[-length/2+5,-50,3+height]).inDirection("Y"))
+    holder = holder.fillet(0.5)
+    holder = holder.translate(0,0,thickness)
+
+    let shapeArray = [
+        {shape: receiverBody, name:"receiver", color:"grey" },
+        {shape: cutterTop, name:"cutterTop", color: "green" , opacity: 0.5},
+        {shape: cutterSide, name:"cutterSide", color: "green", opacity:0.5},
+        {shape: cutterBottom, name:"cutterBottom", color: "green", opacity:0.5},
+        {shape: cutterLanyard, name:"cutterLanyard", color: "green", opacity:0.5},
+        {shape: holder, name:"holder", opacity: 1.0},
+    ]   
+
+    return  shapeArray
+   }
+
+```
+
+I tried the model earlier in CascadeStudio as I am a little bit more familiar with that environment. 
+
+![image](https://github.com/sgenoud/replicad/assets/38007983/dafaa572-68c3-493c-bed1-9732fcbb10dc)
+
+As I struggled with creating nice rounded edges on the top of the holder, I took the opportunity to remodel the part in Replicad. Although initially I had more success, selecting edges in Replicad was also difficult. I used the  ```inBox``` edge selection together with the ```inDirection``` statement for the edges on the side. At the end I rounded all edges with a small radius. 
+However, I wonder how in Replicad a selection of just the outer edge would work. See the example in CascadeStudio  below: 
+
+![image](https://github.com/sgenoud/replicad/assets/38007983/71e7d709-83dd-4041-b1bb-1e8f20f53928)
+
+The new WorkBench supports the display of edge identifiers, but the ```inList``` does not seem to work for rounding edges. I still have to experiment whether the ```containsPoint``` would work. 
+
+<img width="540" alt="image" src="https://github.com/sgenoud/replicad/assets/38007983/899e9b08-81fe-4a9d-adc8-62614d46b426">
+
+Here is a second model for a holder for the GPS receiver. The first model required some force to click the receiver into the holder. In this second version the idea is that the receiver can slide into the holder from the top. I removed the top part from the holder so that the holder can be printed on a 3D printer without any supports. Furthermore having an unobstructed topside might aid the reception of the GPS signal. 
+
+![image](https://github.com/sgenoud/replicad/assets/38007983/6df8aca1-b8a1-4207-a4ec-d2f9721462c5)
+
+The code is listed below. Note that I experimented with several `Edgefinders` to create fillets. I used `inDirection`, `inPlane`, `containsPoint`, which all seem to work fine. The option `containsPoint` only works if the location of a point on the edge is known very accurately. Just using the coordinates displayed in the workbench upon highlighting a specific edge does not always work. The better approach is to pick a point that can be derived directly from the dimensions entered by the user. 
+
+``` javascript
+
+
+const r = replicad
+
+const main = () => {
+
+  let lx = 45.25    // width of gns receiver
+  let ly = 79.25;   // length of gns receiver
+  let lz = 11.4;    // thickness of gns receiver
+  let lt = 0.5 ;    // tolerance for fit around the receiver    
+  let th = 2   ;    // thickness of holder around the receiver
+  
+  let wholder = 20  ;    // width of lanyard holder
+  let yholder = 10  ;    // amount that holder sticks out of body
+  let rlanhol = 2   ;    // radius of lanyard hole
+  let ycut   = 0.6  ; // portion of side length to be cut
+  let rlandist = 7  ; // distance between two holes for lanyard, set to 0 for single hole  
+
+  // add tolerances to the dimensions of object to be held
+  lx = lx + lt; 
+  ly = ly + lt;
+  lz = lz + lt; 
+
+  // shape of GNS receiver
+  let receiver = r.makeBaseBox(lx,ly,lz)
+  .fillet(((lz-lt)/2),(e)=>e.inDirection("Y"))
+  .translate([0,0,th])
+
+  // shape of object to be held, length increased to cut upper part
+  let hollow = r.makeBaseBox(lx,ly+2*th,lz)
+  .fillet(((lz-lt)/2),(e)=>e.inDirection("Y"))
+  .translate([0,th,th])
+
+  // shape of holder
+  let shape = r.makeBaseBox(lx+2*th,ly+2*th,lz+2*th)
+  .fillet((lz+2*th-lt)/2,(e)=>e.inDirection("Y"))
+
+  let lanyardholder = r.makeBaseBox(wholder,ly+(2*th),th).translate([0,yholder,0])
+  shape = shape.fuse(lanyardholder)
+  
+  // define two objects to cut away parts of the holder
+  let cutter = r.makeBaseBox(lx*1.2,ly*ycut,lz*2).translate([0,0,2*th])
+  cutter = cutter.fillet(5,(e)=>e.inDirection("X"))
+  let cutterTop = r.makeBaseBox(lx*1.2,ly*1.2,lz).translate([0,0,(lz+2*th)*0.87])
+
+  // create hollow holder with cutout on side
+  let shape1 = shape.cut(hollow)
+  let shapeUnrounded = shape1.cut(cutter)
+
+  // now round the outer edge of the cutout
+  // do this first as in this state you can select a complete loop with one point
+  let shapeRounded = shapeUnrounded
+  .fillet(1.0,(e)=>e.containsPoint([0, ly*ycut/2 , lz+2*th]))
+
+  // to round the holder for the lanyard we combine two finders 
+  // selecting first the edges in the z direction and the out of 
+  // these only select the ones at the proper distance
+  shapeRounded = shapeRounded.fillet(0.8*wholder/2,(e)=>e.inDirection("Z").inPlane("XZ",-(((ly+2*th)/2)+yholder)))
+ 
+  let lanyardCutterL = r.makeCylinder(rlanhol,th*4,[rlandist/2,ly/2+yholder/2+th,-2*th],[0,0,1])
+  let lanyardCutterR = r.makeCylinder(rlanhol,th*4,[-rlandist/2,ly/2+yholder/2+th,-2*th],[0,0,1])
+  shapeRounded = shapeRounded.cut(lanyardCutterL)
+  shapeRounded = shapeRounded.cut(lanyardCutterR)
+
+  // now cut the top part of the holder 
+  // as this overhang is difficult for the 3D printer,
+  // then  round all remaining edges with a smaller radius
+  shapeRounded = shapeRounded.cut(cutterTop).fillet(0.6)
+
+  let shapeArray = 
+  [ 
+  {shape: receiver, name: "receiver", color: "dimgrey", opacity: 0.8},   
+  {shape: shapeRounded, name: "holder", color: "steelblue", opacity: 1.0},
+  ]
+    
+return shapeArray
+  }
+
+ As I wanted to create a honeycomb pattern in my model for a GPS holder, I tried different approaches: 
+* using a modifier in PrusaSlicer
+* using the blingmything app
+* using the library presented above
+
+The modifier approach worked fine but did not allow me to achieve a nice symmetrical pattern. Furthermore it allowed only limited control over the geometry of the pattern. The pattern just replicates what would otherwise be the fill pattern for the 3D print. 
+The app at blingmything creates a nice symmetrical pattern and also allows to adjust the dimensions of the pattern. But it works on complete faces. The library presented above has the same drawback. 
+As I was not able to figure out how I could modify the library, I went the hard way:  
+
+![image](https://github.com/sgenoud/replicad/assets/38007983/f3d35f28-4895-4c06-89d2-8d1e7220c5f7)
+
+This model is created by using a hexagonal column to create a hole, each time intersecting this column with a retangular volume before subtracing it from the shape. The result is as I wanted, but it takes some time to calculate. Using the method of the library the result appears much faster, so there is probably a way to combine the shapes first and then subtracting it in a single operation. 
+
+The code to the shape above is: 
+
+``` javascript
+// Experiment to create a holder for GPS Receiver
+// added code to create honeycomb pattern 
+// within a rectangular shape
+
+const r = replicad
+
+const main = () => {
+
+  // Dimensions of the GPS receiver
+  let lx = 45.25;      // width of gns receiver
+  let ly = 79.25;      // length of gns receiver
+  let lz = 11.4;       // thickness of gns receiver
+  let lt = 0.5 ;       // tolerance for fit around the receiver    
+  
+  let th = 2   ;       // thickness of holder around the receiver
+  let wholder = 20  ;    // width of lanyard holder
+  let yholder = 10  ;    // amount that holder sticks out of body
+
+  let rlanhol = 2   ;    // radius of lanyard hole
+  let ycut    = 0.6  ; // portion of side length to be cut
+
+  let rlandist = 0  ; // distance between two holes for lanyard, set to 0 for single hole  
+  
+  // code to create a hexagon face 
+  function Hexagon(size)
+  { 
+    let sketchHexagon 
+    for(let i = 0 ; i <= 5 ; i += 1)
+    {
+        const angle = i * 2 * Math.PI / 6
+        const xvalue = size * Math.cos(angle);
+        const yvalue = size * Math.sin(angle);
+        const point = [xvalue,yvalue];
+
+        if (i === 0){
+            sketchHexagon = new r.Sketcher("XY",-1).movePointerTo(point)
+        }
+        else {
+            sketchHexagon.lineTo(point)
+        }    
+    }
+    return sketchHexagon.close()
+    }
+
+    // code to create a hexagonal column, adding height to hexagon face
+    function hexColumn(size,height)
+    {
+      return Hexagon(size).extrude(height);
+    }
+
+  // add tolerances to the dimensions of object to be held
+  lx = lx + lt; 
+  ly = ly + lt;
+  lz = lz + lt; 
+
+  // shape of GNS receiver
+  let receiver = r.makeBaseBox(lx,ly,lz)
+  .fillet(((lz-lt)/2),(e)=>e.inDirection("Y"))
+  .translate([0,0,th])
+
+  // shape of object to be held, length increased to cut upper part
+  let hollow = r.makeBaseBox(lx,ly+2*th,lz)
+  .fillet(((lz-lt)/2),(e)=>e.inDirection("Y"))
+  .translate([0,th,th])
+
+  // shape of holder, selected only top edges for filleting
+  // so that the bottom is flat, which is better for 3D printing without supports
+  let shape = r.makeBaseBox(lx+2*th,ly+2*th,lz+2*th)
+  .fillet((lz+2*th-lt)/2,(e)=>e.inDirection("Y").inPlane("XY",lz+2*th))
+
+  // create a lip on the holder to attach it to a lanyard
+  let lanyardholder = r.makeBaseBox(wholder,ly+(2*th),th).translate([0,yholder,0])
+  shape = shape.fuse(lanyardholder)
+  
+  // define two objects to cut away parts of the holder
+  let cutter = r.makeBaseBox(lx*1.2,ly*ycut,lz*2).translate([0,0,2*th])
+  cutter = cutter.fillet(5,(e)=>e.inDirection("X"))
+  let cutterTop = r.makeBaseBox(lx*1.2,ly*1.2,lz).translate([0,0,(lz+2*th)*0.87])
+
+  // create hollow holder with cutout on side
+  let shape1 = shape.cut(hollow)
+  let shapeUnrounded = shape1.cut(cutter)
+
+  // now round the outer edge of the cutout
+  // do this first as in this state you can select a complete loop with one point
+  let shapeRounded = shapeUnrounded
+  .fillet(1.0,(e)=>e.containsPoint([0, ly*ycut/2 , lz+2*th]))
+
+  // to round the lip for the lanyard we combine two finders 
+  // selecting first the edges in the z direction,  out of 
+  // these only select the ones at the proper distance
+  shapeRounded = shapeRounded.fillet(8,(e)=>e.inDirection("Z").inPlane("XZ",-(((ly+2*th)/2)+yholder)))
+ 
+  // punch two holes in the lip, with distance rlanhol 0 it becomes one hole
+  let lanyardCutterL = r.makeCylinder(rlanhol,th*4,[rlandist/2,ly/2+yholder/2+th,-2*th],[0,0,1])
+  let lanyardCutterR = r.makeCylinder(rlanhol,th*4,[-rlandist/2,ly/2+yholder/2+th,-2*th],[0,0,1])
+  shapeRounded = shapeRounded.cut(lanyardCutterL)
+  shapeRounded = shapeRounded.cut(lanyardCutterR)
+
+  // now cut the top part of the holder 
+  // as a closed shape is difficult for the 3D printer,
+  // then  round all remaining edges with a smaller radius
+  // used a chamfer(0.4) instead of fillet(0.6)
+  shapeRounded = shapeRounded.cut(cutterTop).fillet(0.6)
+
+  // dimensions of honeycomb grid 
+  let hc_width  = 35;
+  let hc_length = 65;
+  let hc_depth  = 10;  
+  // note that hexagons are defined at plane XY, -1
+
+  // number of rows and columns from center of rectangle 
+  let rowNumber = 5;
+  let colNumber = 2;
+  // cellsize and wallthickness of honeycomb 
+  let wallThickness = 1;
+  let cellSize = 5;
+    
+  let deg30 = Math.PI / 6
+  let delta_x = (1+Math.sin(deg30)) * cellSize + wallThickness*Math.cos(deg30)
+  let delta_y = 0.5*wallThickness + Math.cos(deg30)*cellSize
 
  
+  let point = [];
+  let cutColumn;
+  
+  for(let rowCount = 1 ; rowCount <= rowNumber; rowCount += 1)
+    {
+      for (let colCount = 1 ;  colCount <= colNumber ; colCount += 1)
+          {
+          // two cells are defined and then replicated in each quadrant 
+          // around the center of the grid, so 8 holes are defined each time 
+          // This way the grid is always nicely symmetrical. 
+          point[1] = [(colCount-1) * 2 * delta_x,(rowCount-1) * delta_y * 2 ,0];
+          point[2] = [-(colCount-1) * 2 * delta_x,(rowCount-1) * delta_y * 2 ,0];
+          point[3]= [(colCount-1) * 2 * delta_x,-(rowCount-1) * delta_y * 2 ,0];
+          point[4] = [-(colCount-1) * 2 * delta_x,-(rowCount-1) * delta_y * 2 ,0];
+          point[5] = [(((colCount-1)*2)+1) * delta_x, (rowCount-1)*delta_y*2+delta_y,0];  
+          point[6] = [(((colCount-1)*2)+1) * -delta_x, (rowCount-1)*delta_y*2+delta_y,0];
+          point[7] = [(((colCount-1)*2)+1) * delta_x, -(rowCount-1)*delta_y*2+delta_y,0];
+          point[8] = [(((colCount-1)*2)+1) * -delta_x, -(rowCount-1)*delta_y*2+delta_y,0];
+          for (let j=1; j<=8; j+=1)
+            { 
+              cutColumn = hexColumn(cellSize,5*th).translate(point[j]);
+              // the defined column is intersected with a box to limit the grid 
+              // within a rectangular shape
+              cutColumn = cutColumn.intersect(r.makeBaseBox(hc_width,hc_length,hc_depth)) 
+              shapeRounded = shapeRounded.cut(cutColumn);
+            }
+          }
+    }
+  
+  let shapeArray = 
+  [ 
+  {shape: receiver, name: "receiver", color: "dimgrey", opacity: 0.8},   
+  {shape: shapeRounded, name: "holder", color: "steelblue", opacity: 1.0}
+  ]
+    
+return shapeArray
+  
+}
+
+```
 
