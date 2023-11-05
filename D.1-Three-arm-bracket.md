@@ -164,4 +164,4 @@ return shapeArray;
 
 ```
 
-[[https://github.com/raydeley/ReplicadManual/blob/master/wiki/home.md]]
+[[https://github.com/raydeleu/ReplicadManual/blob/main/wiki/home.md]]
