@@ -163,5 +163,3 @@ return shapeArray;
 }
 
 ```
-
-[[https://github.com/raydeleu/ReplicadManual/blob/main/wiki/home.md]]
