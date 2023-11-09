@@ -18,6 +18,8 @@
 
 [[9. Automate modelling with functions]]
 
+[[10. Import and export]]
+
 [[A. Short introduction to Javascript]]
 
 [[B. Installing Replicad locally]]
