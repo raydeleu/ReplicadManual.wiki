@@ -36,6 +36,25 @@ m| makeSolid(faces[]/shell)                                     | Create a solid
 
 ==== 5.2.1 .extrude()
 
+Extruding the shape adds thickness to a drawing in the direction normal to the drawing. You can think of it like pushing dough through a hole that has the shape of the drawing. In the simplest form you only have to specify the height of the extrusion. But as shown in the image below you can adapt some characteristics of the extrusion. 
+
+![image](https://github.com/raydeleu/ReplicadManual/assets/38007983/fa12f0de-991d-4208-ac82-b2e6b20ca13d)
+
+``` javascript
+// create a drawing that you want to extrude
+let rectangleDrawing = drawRoundedRectangle(50,30,3)
+.translate([-40,40]).sketchOnPlane("XY")
+
+let extrudeDraft = rectangleDrawing.clone()
+.extrude(30,                                                // height of the extrusion
+{origin: [-40,40,0],                                        // if the drawing was translated you have to adjust the origin as well            
+extrusionDirection: [0,0,1],                               // direction of the extrusion in relation to the origin
+twistAngle:90,                                             // the twist applied during the extrusion 
+extrusionProfile: { profile: "s-curve", endFactor: 0.5 }}) // the profile of the extrusion
+``` 
+
+
+
 
 
 
