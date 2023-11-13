@@ -18,7 +18,7 @@
 
 [[9. Automate modelling with functions]]
 
-[[10. Import and export]]
+[[10. Export and import]]
 
 [[A. Short introduction to Javascript]]
 
