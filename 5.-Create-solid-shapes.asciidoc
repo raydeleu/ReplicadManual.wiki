@@ -38,7 +38,7 @@ m| makeSolid(faces[]/shell)                                     | Create a solid
 
 Extruding the shape adds thickness to a drawing in the direction normal to the drawing. You can think of it like pushing dough through a hole that has the shape of the drawing. In the simplest form you only have to specify the height of the extrusion. But as shown in the image below you can adapt some characteristics of the extrusion. 
 
-![image](https://github.com/raydeleu/ReplicadManual/assets/38007983/fa12f0de-991d-4208-ac82-b2e6b20ca13d)
+image::https://github.com/raydeleu/ReplicadManual/assets/38007983/fa12f0de-991d-4208-ac82-b2e6b20ca13d[]
 
 The following code explains some of the modifications that you can apply to the extrusion. 
 
