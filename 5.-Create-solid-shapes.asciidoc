@@ -40,6 +40,8 @@ Extruding the shape adds thickness to a drawing in the direction normal to the d
 
 ![image](https://github.com/raydeleu/ReplicadManual/assets/38007983/fa12f0de-991d-4208-ac82-b2e6b20ca13d)
 
+The following code explains some of the modifications that you can apply to the extrusion. 
+
 ``` javascript
 // create a drawing that you want to extrude
 let rectangleDrawing = drawRoundedRectangle(50,30,3)
@@ -53,8 +55,9 @@ twistAngle:90,                                             // the twist applied 
 extrusionProfile: { profile: "s-curve", endFactor: 0.5 }}) // the profile of the extrusion
 ``` 
 
+It is important to note that many of the modifications relate to the origin, so often it is better to create your model at the origin and translate it after building the solid than to move the drawing and apply the extrusion later. 
 
-
+The "s-curve" profile creates a profile that starts and ends in the direction of the extrusion but adapts to the change in width of the extrusion as defined by the "endFactor".
 
 
 
