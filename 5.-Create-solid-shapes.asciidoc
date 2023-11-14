@@ -84,7 +84,9 @@ let profileClosed = draw()
 
 The method `.loftWith(sketch/placed drawing)` builds a loft along the sketches fed to the method.
 
-To create a loft you need two or more (placed) drawings. In the following example three profiles are drawn and placed on different planes. Then one of the profiles is used as the parent to which the `loftWith()` method is applied. The method can 
+To create a loft you need two or more (placed) drawings. In the following example three profiles are drawn and placed on different planes. Then one of the profiles is used as the parent to which the `loftWith()` method is applied. The method can accept multiple profiles ordered in an array. The order of the drawings in the array determines the way the loft is built. 
+
+In the example, the drawings used for the loft are clones (using the `.clone()` method) to be able to re-use or display the drawings. The loft method normally deletes the drawings after creating the loft to save memory. 
 
 [source, javascript]
 ----
@@ -108,9 +110,7 @@ return [tower,tower2]
 }
 ----
 
-
-
-The code below shows an extract from the definition of a watering can that is based on the `loftWith` method. Three circles are used to define the shape. In this case the circles are created using a `sketch` object. 
+It is also possible to use a sketch as a profile for the loft. The code below shows an extract from the definition of a watering can that is based on the `loftWith` method. Three circles are used to define the shape. In this case the circles are created using a `sketch` object. Note that you need to extract the face before creating the loft, using the `face()` method. Using a drawing instead of a sketch therefore is a bit more intuitive. As we will see below, you cannot use a face extracted from an object to create the loft, which seems contradictionary with the need to create a face from a sketch. 
  
 [source, javascript]
 ---- 
@@ -127,7 +127,7 @@ fillBottom = sketchFaceOffset(fillBottom,0);
 let filler    = fillHole.loftWith([topBody,fillBottom],{ruled: false});
 ----
 
-The following source sample shows how to extract a face from an existing object and use this as part of a loft. This also shows that the loft is not based on faces but on (closed?) sketches or (placed) drawings. 
+The following source sample shows how to extract a face from an existing object and use this as part of a loft. Here a new sketch is created from the edges extracted from the face of the object.  
 
 [source, javascript]
 ---- 
