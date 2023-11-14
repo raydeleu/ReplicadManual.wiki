@@ -188,11 +188,57 @@ const main = () => {
 
 ==== 5.2.3 .sweepSketch()
 
-The method `.sweepSketch` can be used to create a solid by sweeping a sketch along another curve. An example is the chair profile shown in the icon at the beginning of this chapter: 
+The method `.sweepSketch` can be used to create a solid by sweeping a sketch along another curve. An example is the chair profile shown in the icon at the beginning of this chapter or the ringshape shown in the image below:  
 
-image::https://github.com/raydeleu/ReplicadManual/blob/5264639f36465962ddd70235d066d02764791ebb/images/sweepsketch.png[]
+image::https://github.com/raydeleu/ReplicadManual/blob/main/images/sweepSketch-samples.png[]
 
-The `sketchFunction` used in the `.sweepSketch()` can be derived from either a standard sketching function, such as `sketchRectangle(2, 30, { plane, origin })` or by defining your own closed sketch using a `Sketcher` object. This object should then refer to a `(plane, origin)` like this: 
+The source to create these shapes is: 
+
+[source, javascript]
+----
+const {Sketcher, sketchRectangle, sketchRoundedRectangle,draw}=replicad
+
+const main = () => {
+  let p0 = [0, 0];
+  let p1 = [50, 100];
+  let p2 = [60, -110];
+  let p3 = [70, 50];
+  let p4 = [100, 25];
+  let points = [p1, p2, p3, p4];
+
+// create wavy path on XZ plane
+let basePath = new Sketcher("XZ")
+    .movePointerTo(p0)
+    .bezierCurveTo(p4, points)
+    .done()
+
+// sweep a rectangle along the wavy path
+let baseShape = basePath.clone().sweepSketch((plane, origin) => 
+                sketchRectangle(2, 30, { plane, origin }))
+                .translate(0,-40);
+
+// create a path consisting of rounded rectangle
+let topPath = sketchRoundedRectangle(110,30,5,{plane:"XY",origin:[50,0,26]})
+
+// create an L-shaped cross section
+function ringSection(plane,origin) 
+{let section = new Sketcher(plane,origin)
+    .hLine(10).vLine(-3).hLine(-8)
+    .vLine(-26).hLine(-2).close()
+  return section}  
+
+let ringSectionDraw=draw()
+.hLine(10).vLine(-3).hLine(-8)
+.vLine(-26).hLine(-2).close().sketchOnPlane("YZ")
+
+// sweep the L-shaped section along the rounded rectangle
+let topSweep   = topPath.sweepSketch((plane, origin) => ringSection(plane,origin))
+.translate(0,60)
+
+return [topSweep, baseShape, ringSectionDraw]}
+----
+
+As shown in the code above, the `sketchFunction` used in the `.sweepSketch()` can be derived from either a standard sketching function, such as `sketchRectangle(2, 30, { plane, origin })` or by defining your own closed sketch using a `Sketcher` object. This object should then refer to a `(plane, origin)` like this: 
 
 [source,javascript]
 ----
@@ -203,9 +249,11 @@ The `sketchFunction` used in the `.sweepSketch()` can be derived from either a s
             return section}
 ---- 
 
+A swept object can also be used to cut a profile in another shape. The image below shows an example where the contour of a knop is rounded with a large radius. This is achieved by creating a profile with the appropriate radius that encloses the area that should be "shaved" off. 
 
+image::https://github.com/raydeleu/ReplicadManual/blob/main/images/sweep-knob.png[]
 
-<img width="778" alt="image" src="https://github.com/raydeleu/ReplicadManual/assets/38007983/a0fdfff8-bd91-41e2-8f2f-3dab83e885a4">
+The cross section is shown in red, projected on the XY plane. The object resulting from the `.sweepSketch()` method is displayed with a transparent material on top of the knob. 
 
 
 [source, javascript]
@@ -222,8 +270,7 @@ let sweepRail = draw()
 
 // create a rounded profile to shape finger of knob  
 function sweepProfile(plane,origin)
-{
-let section = new Sketcher(plane,origin)
+{let section = new Sketcher(plane,origin)
 .movePointerTo([segmentHeight,-20])
 .lineTo([segmentHeight,-16])
 .threePointsArcTo([segmentHeight,16],[0,0])
@@ -235,7 +282,6 @@ return section}
 
 let profileCut = sweepRail.clone()
 .sweepSketch((plane,origin) => sweepProfile(plane,origin))
-
 ----
 
 
