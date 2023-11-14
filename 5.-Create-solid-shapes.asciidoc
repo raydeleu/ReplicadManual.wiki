@@ -284,7 +284,7 @@ let profileCut = sweepRail.clone()
 .sweepSketch((plane,origin) => sweepProfile(plane,origin))
 ----
 
-
+The so-called boolean function to cut the material will be discussed in the Chapter [[Combine solids to parts]]. 
 
 ==== 5.2.6  makeSolid()
 
