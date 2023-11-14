@@ -82,6 +82,19 @@ let profileClosed = draw()
 
 ==== 5.2.3 .loftWith()
 
+
+
+
+ loftWith(otherSketches, loftConfig, returnShell?): Shape3D
+
+Loft between this sketch and another sketch (or an array of them)
+
+You can also define a startPoint for the loft (that will be placed before this sketch) and an endPoint after the last one.
+
+You can also define if you want the loft to result in a ruled surface.
+
+All sketches used to create the loft will be deleted by this operation.
+
 ==== 5.2.3 .sweepSketch()
 
 The `sketchFunction` used in the `.sweepSketch()` can be derived from either a standard sketching function, such as `sketchRectangle(2, 30, { plane, origin })` or by defining your own closed sketch using a `Sketcher` object. This object should then refer to a `(plane, origin)` like this: 
