@@ -86,9 +86,9 @@ The method `.loftWith(sketch/placed drawing)` builds a loft along the sketches f
 
 To create a loft you need two or more (placed) drawings. In the following example three profiles are drawn and placed on different planes. Then one of the profiles is used as the parent to which the `loftWith()` method is applied. The method can accept multiple profiles ordered in an array. The order of the drawings in the array determines the way the loft is built. 
 
+image::https://github.com/raydeleu/ReplicadManual/assets/38007983/d5da73ae-3c28-40e2-a3fc-752e4122f5d7[]
+
 In the example, the drawings used for the loft are clones (using the `.clone()` method) to be able to re-use or display the drawings. The loft method normally deletes the drawings after creating the loft to save memory. 
-
-
 
 [source, javascript]
 ----
@@ -140,7 +140,12 @@ fillBottom = sketchFaceOffset(fillBottom,0);
 let filler    = fillHole.loftWith([topBody,fillBottom],{ruled: false});
 ----
 
-The following source sample shows how to extract a face from an existing object and use this as part of a loft. Here a new sketch is created from the edges extracted from the face of the object.  
+The configuration `{ruled: false}` produces a smooth line between the profiles, whereas the configuration `{ruled: true}` creates straight lines between the profiles. 
+
+The following source sample shows how to extract a face from an existing object and use this as part of a loft. Here a new sketch is created from the edges extracted from the face of the object. 
+
+image::https://github.com/raydeleu/ReplicadManual/assets/38007983/fb7eab29-7829-41bd-9f89-6f8f0f7a12cd[]
+
 
 [source, javascript]
 ---- 
@@ -150,9 +155,10 @@ export default function main(p) {
   const box = r.makeBaseBox(30, 10, 20).translateY(-5)
 
   const triBase = new r.FaceFinder().inPlane("XZ", 0).find(box, { unique: true })
-  const triTop = r.drawCircle(10).
-    translate(0, 10). // lay onto XY plane
+  const triMid = r.drawCircle(10).translate(0, 10). // lay onto XY plane
     sketchOnPlane("XZ", -20)
+  const triTop= r.drawCircle(10).translate(0, 10). // lay onto XY plane
+    sketchOnPlane("XZ", -50)
 
   // I should expose this as a helper `sketchFace` function
   const faceSketch = new r.Sketch(triBase.clone().outerWire(), { 
@@ -160,14 +166,12 @@ export default function main(p) {
     defaultOrigin: triBase.center 
   })
 
-  const tri = triTop.clone().loftWith(faceSketch)
+  const tri = triTop.clone().loftWith([triMid,faceSketch],{ruled: true})
 
   return [
     { shape: box, name: "sleeve", color: "green", highlightFace: (f) => f.inPlane("XZ", 10) },
     { shape: tri, name: "tri", color: "blue" },
-    { shape: triBase, name: "triBase", color: "red" },
-  ]
-}
+    { shape: triBase, name: "triBase", color: "red" },]}
 ----
 
 
