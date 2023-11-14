@@ -69,7 +69,9 @@ image::https://github.com/raydeleu/ReplicadManual/assets/38007983/d9610383-9d06-
 
 If you want to use another axis for the revolution, you can add a point that indicates the direction from the origin. If you want to use another origin for the axis of revolution this can be added in a configuration between curly brackets. In the example below the rotation is performed around the x-axis with the origin displaced to `z = -10`.  
 
-```.revolve([1,0,0],{origin:[0,0,-10]}) ```
+```
+.revolve([1,0,0],{origin:[0,0,-10]}) 
+```
 
 
 ==== 5.2.3 .loftWith()
