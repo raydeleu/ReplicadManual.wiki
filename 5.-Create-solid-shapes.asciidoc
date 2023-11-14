@@ -88,26 +88,39 @@ To create a loft you need two or more (placed) drawings. In the following exampl
 
 In the example, the drawings used for the loft are clones (using the `.clone()` method) to be able to re-use or display the drawings. The loft method normally deletes the drawings after creating the loft to save memory. 
 
+
+
 [source, javascript]
 ----
-const {draw} = replicad;
+const {draw} = replicad
 
-function main()
-{
-let bL = 20;
-let tL = bL*0.7;
-let h = 1260/10; 
-let baseProfile = draw([-bL/2,-bL/2]).hLine(bL).vLine(bL).hLine(-bL).close()
-let midProfile = draw([-bL/2,-bL/2]).hLine(bL).vLine(bL).hLine(-bL).close()
-let topProfile = draw([-tL/2,-tL/2]).hLine(tL).vLine(tL).hLine(-tL).close().rotate(45)
-baseProfile = baseProfile.sketchOnPlane("XY")
-midProfile = midProfile.sketchOnPlane("XY",60)
-topProfile = topProfile.sketchOnPlane("XY",h)
-let tower = baseProfile.clone().loftWith([midProfile.clone(),topProfile.clone()],{ruled: false})
-let tower2 = baseProfile.loftWith([midProfile,topProfile],{ruled: true}).translate([40,40,0])
+function main(){
+let scale = 1/10
+let baseLength = 200*scale;
+let topLength = Math.sqrt((2*Math.pow((baseLength/2),2)))
+let height = (1368-196.85)*scale
 
-return [tower,tower2]
-}
+let baseProfile = draw()
+.hLine(baseLength).vLine(baseLength).hLine(-baseLength).close()
+baseProfile = baseProfile.translate([-baseLength/2,-baseLength/2]).sketchOnPlane("XY")
+
+let midProfile = draw().hLine(baseLength/2).polarLine(topLength/2,45).vLine(baseLength/2)
+.polarLine(topLength/2,135).hLine(-baseLength/2).polarLine(topLength/2,225)
+.vLine(-baseLength/2).close()
+midProfile = midProfile.translate([-baseLength/4,-baseLength/2]).sketchOnPlane("XY",height/2) 
+
+let topProfile = draw().polarLine(topLength,45).polarLine(topLength,135)
+.polarLine(topLength,225).close()
+topProfile = topProfile.translate([0,-baseLength/2]).sketchOnPlane("XY", height)
+
+let tower = baseProfile.clone().loftWith([midProfile.clone(),topProfile.clone()],{ruled:true})
+let tower1 = baseProfile.clone().loftWith([midProfile.clone(),topProfile.clone()],{ruled:false})
+.translate(30,0,0)
+let tower2 = baseProfile.clone().loftWith(topProfile.clone(),{ruled:true}).translate(60,0,0)
+
+return [{shape: baseProfile, color:"orange"},{shape:midProfile, color: "orange"}
+,{shape:topProfile, color:"orange"},{shape: tower, opacity:"0.5"}
+,{shape: tower1},{shape: tower2}]} 
 ----
 
 It is also possible to use a sketch as a profile for the loft. The code below shows an extract from the definition of a watering can that is based on the `loftWith` method. Three circles are used to define the shape. In this case the circles are created using a `sketch` object. Note that you need to extract the face before creating the loft, using the `face()` method. Using a drawing instead of a sketch therefore is a bit more intuitive. As we will see below, you cannot use a face extracted from an object to create the loft, which seems contradictionary with the need to create a face from a sketch. 
