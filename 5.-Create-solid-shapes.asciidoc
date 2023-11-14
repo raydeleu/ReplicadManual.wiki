@@ -84,6 +84,32 @@ let profileClosed = draw()
 
 The method `.loftWith(sketch/placed drawing)` builds a loft along the sketches fed to the method.
 
+To create a loft you need two or more (placed) drawings. In the following example three profiles are drawn and placed on different planes. Then one of the profiles is used as the parent to which the `loftWith()` method is applied. The method can 
+
+[source, javascript]
+----
+const {draw} = replicad;
+
+function main()
+{
+let bL = 20;
+let tL = bL*0.7;
+let h = 1260/10; 
+let baseProfile = draw([-bL/2,-bL/2]).hLine(bL).vLine(bL).hLine(-bL).close()
+let midProfile = draw([-bL/2,-bL/2]).hLine(bL).vLine(bL).hLine(-bL).close()
+let topProfile = draw([-tL/2,-tL/2]).hLine(tL).vLine(tL).hLine(-tL).close().rotate(45)
+baseProfile = baseProfile.sketchOnPlane("XY")
+midProfile = midProfile.sketchOnPlane("XY",60)
+topProfile = topProfile.sketchOnPlane("XY",h)
+let tower = baseProfile.clone().loftWith([midProfile.clone(),topProfile.clone()],{ruled: false})
+let tower2 = baseProfile.loftWith([midProfile,topProfile],{ruled: true}).translate([40,40,0])
+
+return [tower,tower2]
+}
+----
+
+
+
 The code below shows an extract from the definition of a watering can that is based on the `loftWith` method. Three circles are used to define the shape. In this case the circles are created using a `sketch` object. 
  
 [source, javascript]
