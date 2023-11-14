@@ -139,6 +139,9 @@ let filler    = fillHole.loftWith([topBody,fillBottom],{ruled: false});
 
 The configuration `{ruled: false}` produces a smooth line between the profiles, whereas the configuration `{ruled: true}` creates straight lines between the profiles. 
 
+image::./images/loft-examples-ruled.png
+
+
 The following source sample shows how to extract a face from an existing object and use this as part of a loft. Here a new sketch is created from the edges extracted from the face of the object. This is necessary as a face on an object can also contain holes, whereas the wire to create the loft should be closed and not contain a hole. 
 
 image::https://github.com/raydeleu/ReplicadManual/assets/38007983/fb7eab29-7829-41bd-9f89-6f8f0f7a12cd[]
@@ -185,6 +188,8 @@ const main = () => {
 ----
 
 ==== 5.2.3 .sweepSketch()
+
+The method `.sweepSketch` can be used to create a solid by sweeping a sketch along another curve. An example is the 
 
 The `sketchFunction` used in the `.sweepSketch()` can be derived from either a standard sketching function, such as `sketchRectangle(2, 30, { plane, origin })` or by defining your own closed sketch using a `Sketcher` object. This object should then refer to a `(plane, origin)` like this: 
 
