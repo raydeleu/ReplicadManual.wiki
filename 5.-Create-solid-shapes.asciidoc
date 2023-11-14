@@ -188,10 +188,11 @@ const main = () => {
 
 ==== 5.2.3 .sweepSketch()
 
-The method `.sweepSketch` can be used to create a solid by sweeping a sketch along another curve. An example is the 
+The method `.sweepSketch` can be used to create a solid by sweeping a sketch along another curve. An example is the chair profile shown in the icon at the beginning of this chapter: 
+
+image::https://github.com/raydeleu/ReplicadManual/blob/5264639f36465962ddd70235d066d02764791ebb/images/sweepsketch.png[]
 
 The `sketchFunction` used in the `.sweepSketch()` can be derived from either a standard sketching function, such as `sketchRectangle(2, 30, { plane, origin })` or by defining your own closed sketch using a `Sketcher` object. This object should then refer to a `(plane, origin)` like this: 
-
 
 [source,javascript]
 ----
@@ -201,6 +202,42 @@ The `sketchFunction` used in the `.sweepSketch()` can be derived from either a s
                     .close()
             return section}
 ---- 
+
+
+
+<img width="778" alt="image" src="https://github.com/raydeleu/ReplicadManual/assets/38007983/a0fdfff8-bd91-41e2-8f2f-3dab83e885a4">
+
+
+[source, javascript]
+----
+// identical to side view but only top edge
+// to be used as a rail to sweep the 32mm radius profile  
+let sweepRail = draw()
+.movePointerTo([-60,0])
+.ellipse(20*Math.sin(Math.PI/6),20*Math.cos(Math.PI/6),20,20,0,0,false)
+.smoothSplineTo([0,32])
+.ellipse(32,-32,32,32,Math.PI/2,0,false)
+.done()
+.sketchOnPlane("YZ")
+
+// create a rounded profile to shape finger of knob  
+function sweepProfile(plane,origin)
+{
+let section = new Sketcher(plane,origin)
+.movePointerTo([segmentHeight,-20])
+.lineTo([segmentHeight,-16])
+.threePointsArcTo([segmentHeight,16],[0,0])
+.lineTo([segmentHeight,20])
+.lineTo([-1,20])
+.lineTo([-1,-20])
+.close()
+return section}
+
+let profileCut = sweepRail.clone()
+.sweepSketch((plane,origin) => sweepProfile(plane,origin))
+
+----
+
 
 
 ==== 5.2.6  makeSolid()
