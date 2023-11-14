@@ -36,11 +36,12 @@ m| makeSolid(faces[]/shell)                                     | Create a solid
 
 ==== 5.2.1 .extrude()
 
-Extruding the shape adds thickness to a drawing in the direction normal to the drawing. You can think of it like pushing dough through a hole that has the shape of the drawing. In the simplest form you only have to specify the height of the extrusion. But as shown in the image below you can adapt some characteristics of the extrusion. 
+Extruding adds thickness to a drawing in the direction normal to the drawing, thereby creating a solid. You can think of it like pushing dough through a hole that has the shape of the drawing. In the simplest form you only have to specify the height of the extrusion. As shown in the image below you can adapt some characteristics of the extrusion. 
 
 image::https://github.com/raydeleu/ReplicadManual/assets/38007983/fa12f0de-991d-4208-ac82-b2e6b20ca13d[]
 
-The following code explains some of the modifications that you can apply to the extrusion. 
+The following code explains some of the modifications that you can apply to the extrusion. The first parameter, the extrusion height determines the distance over which the extrusion is performed. In a normal situation this is also the height of the resulting object, but if the extrusion axis is tilted and not performed from the center of the object (i.e. the origin of the extrusion is different from the origin of the object) the height can be different from the extrusion distance. The `twistAngle`, in degrees, determines how many degrees the extrusion is twisted during the extrusion. Finally, the `extrusionProfile` allows to change the scale of the drawing during the extrusion and to change the profile followed between the profile at the start and the profile at the end of the extrusion. The "s-curve" profile creates a profile that starts and ends in the direction of the extrusion but adapts to the change in width of the extrusion as defined by the "endFactor".
+
 
 [source,javascript]
 ----
@@ -56,11 +57,7 @@ twistAngle:90,                                             // the twist applied 
 extrusionProfile: { profile: "s-curve", endFactor: 0.5 }}) // the profile of the extrusion
 ----
 
-It is important to note that many of the modifications relate to the origin, so often it is better to create your model at the origin and translate it after building the solid than to move the drawing and apply the extrusion later. 
-
-The "s-curve" profile creates a profile that starts and ends in the direction of the extrusion but adapts to the change in width of the extrusion as defined by the "endFactor".
-
-
+It is important to note that many of the modifications relate to the origin, so often it is easier to create your model at the origin and translate it after building the solid than to move the drawing and apply the extrusion later. 
 
 ==== 5.2.2 .revolve()
 
@@ -142,7 +139,7 @@ let filler    = fillHole.loftWith([topBody,fillBottom],{ruled: false});
 
 The configuration `{ruled: false}` produces a smooth line between the profiles, whereas the configuration `{ruled: true}` creates straight lines between the profiles. 
 
-The following source sample shows how to extract a face from an existing object and use this as part of a loft. Here a new sketch is created from the edges extracted from the face of the object. 
+The following source sample shows how to extract a face from an existing object and use this as part of a loft. Here a new sketch is created from the edges extracted from the face of the object. This is necessary as a face on an object can also contain holes, whereas the wire to create the loft should be closed and not contain a hole. 
 
 image::https://github.com/raydeleu/ReplicadManual/assets/38007983/fb7eab29-7829-41bd-9f89-6f8f0f7a12cd[]
 
