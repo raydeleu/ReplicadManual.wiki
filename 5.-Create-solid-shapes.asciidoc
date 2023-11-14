@@ -174,16 +174,18 @@ export default function main(p) {
     { shape: triBase, name: "triBase", color: "red" },]}
 ----
 
+If you want to start or end the loft with a single point, you can use the configuration setting `startPoint` or `endPoint`. The sample below demonstrates how to use this configuration. 
 
- loftWith(otherSketches, loftConfig, returnShell?): Shape3D
+[source, javascript]
+----
+const { drawRoundedRectangle, drawCircle } = replicad;
+const main = () => {
+  const rect = drawRoundedRectangle(5, 10).sketchOnPlane();
+  const circle = drawCircle(3).sketchOnPlane("XY", 10);
 
-Loft between this sketch and another sketch (or an array of them)
-
-You can also define a startPoint for the loft (that will be placed before this sketch) and an endPoint after the last one.
-
-You can also define if you want the loft to result in a ruled surface.
-
-All sketches used to create the loft will be deleted by this operation.
+  return rect.loftWith(circle, { endPoint: [2, 2, 15] });
+};
+----
 
 ==== 5.2.3 .sweepSketch()
 
