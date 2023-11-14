@@ -82,7 +82,54 @@ let profileClosed = draw()
 
 ==== 5.2.3 .loftWith()
 
+The method `.loftWith(sketch/placed drawing)` builds a loft along the sketches fed to the method.
 
+The code below shows an extract from the definition of a watering can that is based on the `loftWith` method. Three circles are used to define the shape. In this case the circles are created using a `sketch` object. 
+ 
+[source, javascript]
+---- 
+// create cross sections of the filler for the carafe
+//          used a workaround to rotate and translate the sketch to the required position
+let fillHole = sketchCircle(12).face().rotate(-20,[0,0,0],[0,1,0]).translate([-35,0,135])
+fillHole = sketchFaceOffset(fillHole,0);
+let topBody = sketchCircle(8).face().translate([0,0,100]);   // radius 8 at 100 mm 
+topBody = sketchFaceOffset(topBody,0); 
+let fillBottom = sketchCircle(9).face().rotate(20,[0,0,0],[0,1,0]).translate([0,0,80]); 
+fillBottom = sketchFaceOffset(fillBottom,0); 
+
+// filler shape is created as a loft between the three wires
+let filler    = fillHole.loftWith([topBody,fillBottom],{ruled: false});
+----
+
+The following source sample shows how to extract a face from an existing object and use this as part of a loft. This also shows that the loft is not based on faces but on (closed?) sketches or (placed) drawings. 
+
+[source, javascript]
+---- 
+const r = replicad
+
+export default function main(p) {
+  const box = r.makeBaseBox(30, 10, 20).translateY(-5)
+
+  const triBase = new r.FaceFinder().inPlane("XZ", 0).find(box, { unique: true })
+  const triTop = r.drawCircle(10).
+    translate(0, 10). // lay onto XY plane
+    sketchOnPlane("XZ", -20)
+
+  // I should expose this as a helper `sketchFace` function
+  const faceSketch = new r.Sketch(triBase.clone().outerWire(), { 
+    defaultDirection: triBase.normalAt(triBase.center), 
+    defaultOrigin: triBase.center 
+  })
+
+  const tri = triTop.clone().loftWith(faceSketch)
+
+  return [
+    { shape: box, name: "sleeve", color: "green", highlightFace: (f) => f.inPlane("XZ", 10) },
+    { shape: tri, name: "tri", color: "blue" },
+    { shape: triBase, name: "triBase", color: "red" },
+  ]
+}
+----
 
 
  loftWith(otherSketches, loftConfig, returnShell?): Shape3D
