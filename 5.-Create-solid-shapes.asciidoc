@@ -139,7 +139,7 @@ let filler    = fillHole.loftWith([topBody,fillBottom],{ruled: false});
 
 The configuration `{ruled: false}` produces a smooth line between the profiles, whereas the configuration `{ruled: true}` creates straight lines between the profiles. 
 
-image::https://github.com/raydeleu/ReplicadManual/blob/5264639f36465962ddd70235d066d02764791ebb/images/extrude-samples.png[]
+image::https://github.com/raydeleu/ReplicadManual/blob/5264639f36465962ddd70235d066d02764791ebb/images/loft-examples.png[]
 
 The following source sample shows how to extract a face from an existing object and use this as part of a loft. Here a new sketch is created from the edges extracted from the face of the object. This is necessary as a face on an object can also contain holes, whereas the wire to create the loft should be closed and not contain a hole. 
 
