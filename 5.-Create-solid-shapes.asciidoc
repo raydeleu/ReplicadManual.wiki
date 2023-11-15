@@ -1,4 +1,4 @@
-=== 5.1 What is a shape or solid
+=== 5.1 What is a shape or solid?
 
 A solid in OpenCascade is a 3D volume that is closed. Closed means that the infinitely thin surfaces that build the shape enclose the volume completely. 
 
@@ -59,6 +59,8 @@ extrusionProfile: { profile: "s-curve", endFactor: 0.5 }}) // the profile of the
 
 It is important to note that many of the modifications relate to the origin, so often it is easier to create your model at the origin and translate it after building the solid than to move the drawing and apply the extrusion later. 
 
+To create a solid using extrusion, the sketch or drawing that you use as a base for extruding should be closed. It is possible to extrude an open wire, but this results in a shell instead of a solid. 
+
 ==== 5.2.2 .revolve()
 
 The method `.revolve()` creates a shape based on revolving the drawing around the z-axis. The drawing that is revolved should be closed, so the edges should completely enclose an area and form a face. Revolving an open (i.e. non-closed) drawing will result in the creation of a shell instead of a solid. The difference is shown in the image below. 
@@ -76,6 +78,17 @@ let profileClosed = draw()
 .translate(-30,-30)
 ----
 
+The `.revolve()` method always revolves a shape over 360 degrees. If you dig into the documentation you will find a function called `revolution` that allows to create a body of revolution where the angle can be defined. The function requires a face as input, so you need to add the `face()` method after a drawing to create a face first. The code then look like this: 
+
+[source, javascript]
+----
+let {draw} = replicad
+function main(){
+// let solid = revolution(face,[x,y,z origin],[x,y,z direction], degrees)
+let profile = draw().hLine(10).line(3,5).hLine(-13).close().sketchOnPlane("XZ")
+let halfCircle =  revolution(profile.face(),[0,0,0],[0,0,1],180)
+return halfCircle}
+----
 
 ==== 5.2.3 .loftWith()
 
