@@ -8,7 +8,7 @@ m| .translate([dx,dy,dz])                               | Translate a part over 
 m| .translateX(dx)                                      | Translate a part along the x-axis only
 m| .translateY(dy)                                      | Translate a part along the y-axis only
 m| .translateZ(dz)                                      | Translate a part along the z-axis only
-m| .rotate(angleDeg,axisOrigin[x,y,x],axisEnd[x,y,x])   | Rotate a part over the indicated degrees along an axis defined by two points 
+m| .rotate(angleDeg,axisOrigin[x,y,z],axisEnd[x,y,z])   | Rotate a part over the indicated degrees along an axis defined by two points 
 m| .scale(number)                                       | Scale the part equally in all directions
 m| .mirror("YZ",[-10,0])                                | Mirror the part in a given plane
 |===
